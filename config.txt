@@ -1,0 +1,2 @@
+/tmp/src1 /tmp/target1
+/tmp/src2 /tmp/target2

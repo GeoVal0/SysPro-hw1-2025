@@ -1,4 +1,0 @@
-[2025-04-16 20:39:09] This is a plain log entry with no formatting.
-[2025-04-16 20:39:09] Sync started for /home/user/docs -> /backup/docs
-[2025-04-16 20:39:09] Copied 7 files, skipped 2
-[2025-04-16 20:39:09] Error: Permission denied on file notes.txt

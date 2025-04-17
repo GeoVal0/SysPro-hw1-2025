@@ -206,6 +206,29 @@ void sigchld_handler(int sig) {
         active_workers--;
 }
 
+void launch_worker(const char *src, const char *tgt, const char *filename, const char *operation) {
+    if (active_workers >= worker_limit) {
+        // Θα υλοποιηθεί queue αργότερα
+        return;
+    }
+
+    int pipefd[2];
+    pipe(pipefd);
+    pid_t pid = fork();
+
+    if (pid == 0) {
+        dup2(pipefd[1], STDOUT_FILENO);
+        close(pipefd[0]);
+        execl("bin/worker", "worker", src, tgt, filename, operation, NULL);
+        perror("exec failed");
+        exit(1);
+    } else {
+        close(pipefd[1]);
+        active_workers++;
+        // TODO: διάβασε exec_report από pipefd[0]
+    }
+}
+
 void parse_config(const char *filename) {
     FILE *fp = fopen(filename, "r");
     if (!fp) {
@@ -224,27 +247,12 @@ void parse_config(const char *filename) {
     fclose(fp);
 }
 
-void launch_worker(const char *src, const char *tgt, const char *filename, const char *operation) {
-    if (active_workers >= worker_limit) {
-        // Θα υλοποιηθεί queue αργότερα
-        return;
-    }
-
-    int pipefd[2];
-    pipe(pipefd);
-    pid_t pid = fork();
-
-    if (pid == 0) {
-        dup2(pipefd[1], STDOUT_FILENO);
-        close(pipefd[0]);
-        execl("./worker", "./worker", src, tgt, filename, operation, NULL);
-        perror("exec failed");
-        exit(1);
-    } else {
-        close(pipefd[1]);
-        active_workers++;
-        // TODO: διάβασε exec_report από pipefd[0]
-    }
+char* timestamp_now() {
+    static char buf[32];
+    time_t now = time(NULL);
+    struct tm *t = localtime(&now);
+    strftime(buf, sizeof(buf), "%Y-%m-%d %H:%M:%S", t);
+    return buf;
 }
 
 void send_response(const char *msg) {
@@ -255,7 +263,11 @@ void command_loop() {
     char buffer[1024];
     while (1) {
         ssize_t bytes = read(fd_in, buffer, sizeof(buffer) - 1);
-        if (bytes <= 0) continue;
+        // if (bytes <= 0) continue;
+        if (bytes <= 0) {
+            usleep(50000); // 50ms
+            continue;
+        }
 
         buffer[bytes] = '\0';
         char *cmd = strtok(buffer, " \n");
@@ -318,13 +330,6 @@ void command_loop() {
     }
 }
 
-char* timestamp_now() {
-    static char buf[32];
-    time_t now = time(NULL);
-    struct tm *t = localtime(&now);
-    strftime(buf, sizeof(buf), "%Y-%m-%d %H:%M:%S", t);
-    return buf;
-}
 
 int main(int argc, char *argv[]) {
     char *config_file = NULL;
@@ -346,13 +351,24 @@ int main(int argc, char *argv[]) {
     signal(SIGCHLD, sigchld_handler);
     cleanup_pipes();
 
-    fd_in = open(PIPE_IN, O_RDONLY);
-    fd_out = open(PIPE_OUT, O_WRONLY);
+    mkfifo("fss_in", 0666);
+    mkfifo("fss_out", 0666);
+
+    fd_in = open(PIPE_IN, O_RDONLY | O_NONBLOCK);
+    fd_out = open(PIPE_OUT, O_WRONLY | O_NONBLOCK);
 
     store = init_store();
     parse_config(config_file);
 
+    // Open dummy write to prevent blocking open on fss_in from console
+int dummy_fd = open(PIPE_IN, O_WRONLY | O_NONBLOCK);
+if (dummy_fd < 0) {
+    perror("dummy write open failed (not critical)");
+}
+
     command_loop();
+    if (dummy_fd >= 0) close(dummy_fd);
+
 
     close(fd_in);
     close(fd_out);
