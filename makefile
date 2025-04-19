@@ -1,7 +1,7 @@
 SRC_DIR := programs
 BIN_DIR := bin
 TEST_DIR := test
-COMMON_SRC := programs/sync_store.c programs/logger.c programs/list.c
+COMMON_SRC := programs/sync_store.c programs/logger.c programs/list.c programs/queue.c
 CFLAGS := -Wall -Iinclude
 
 CONSOLE := $(BIN_DIR)/fss_console

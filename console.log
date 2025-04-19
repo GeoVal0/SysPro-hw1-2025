@@ -1,0 +1,5 @@
+[2025-04-19 19:17:44] Command touch /tmp/src1/changed.txt
+[2025-04-19 21:17:09] Command status /tmp/src1
+[2025-04-19 21:17:17] Command sync /tmp/src2
+[2025-04-19 21:17:31] Command cancel /tmp/src2
+[2025-04-19 21:17:38] Command shutdown

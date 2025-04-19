@@ -1,88 +1,30 @@
-[2025-04-17 14:15:38] Added directory: /tmp/src1 -> /tmp/target1
-[2025-04-17 14:15:38] Monitoring started for /tmp/src1
-[2025-04-17 14:15:38] Added directory: /tmp/src2 -> /tmp/target2
-[2025-04-17 14:15:38] Monitoring started for /tmp/src2
-[2025-04-17 14:18:54] Added directory: /tmp/src1 -> /tmp/target1
-[2025-04-17 14:18:54] Monitoring started for /tmp/src1
-[2025-04-17 14:18:54] Added directory: /tmp/src2 -> /tmp/target2
-[2025-04-17 14:18:54] Monitoring started for /tmp/src2
-[2025-04-17 14:19:45] Added directory: /tmp/src1 -> /tmp/target1
-[2025-04-17 14:19:45] Monitoring started for /tmp/src1
-[2025-04-17 14:19:45] Added directory: /tmp/src2 -> /tmp/target2
-[2025-04-17 14:19:45] Monitoring started for /tmp/src2
-[2025-04-17 14:21:13] Added directory: /tmp/src1 -> /tmp/target1
-[2025-04-17 14:21:13] Monitoring started for /tmp/src1
-[2025-04-17 14:21:13] Added directory: /tmp/src2 -> /tmp/target2
-[2025-04-17 14:21:13] Monitoring started for /tmp/src2
-[2025-04-17 14:26:32] Added directory: /tmp/src1 -> /tmp/target1
-[2025-04-17 14:26:32] Monitoring started for /tmp/src1
-[2025-04-17 14:26:32] Added directory: /tmp/src2 -> /tmp/target2
-[2025-04-17 14:26:32] Monitoring started for /tmp/src2
-[2025-04-17 14:28:27] Added directory: /tmp/src1 -> /tmp/target1
-[2025-04-17 14:28:27] Monitoring started for /tmp/src1
-[2025-04-17 14:28:27] Added directory: /tmp/src2 -> /tmp/target2
-[2025-04-17 14:28:27] Monitoring started for /tmp/src2
-[2025-04-17 14:32:06] Added directory: /tmp/src1 -> /tmp/target1
-[2025-04-17 14:32:06] Monitoring started for /tmp/src1
-[2025-04-17 14:32:06] Added directory: /tmp/src2 -> /tmp/target2
-[2025-04-17 14:32:06] Monitoring started for /tmp/src2
-[2025-04-17 14:32:52] Added directory: /tmp/src1 -> /tmp/target1
-[2025-04-17 14:32:52] Monitoring started for /tmp/src1
-[2025-04-17 14:32:52] Added directory: /tmp/src2 -> /tmp/target2
-[2025-04-17 14:32:52] Monitoring started for /tmp/src2
-[2025-04-17 14:35:55] Added directory: /tmp/src1 -> /tmp/target1
-[2025-04-17 14:35:55] Monitoring started for /tmp/src1
-[2025-04-17 14:35:55] Added directory: /tmp/src2 -> /tmp/target2
-[2025-04-17 14:35:55] Monitoring started for /tmp/src2
-[2025-04-17 14:39:39] Added directory: /tmp/src1 -> /tmp/target1
-[2025-04-17 14:39:39] Monitoring started for /tmp/src1
-[2025-04-17 14:39:39] Added directory: /tmp/src2 -> /tmp/target2
-[2025-04-17 14:39:39] Monitoring started for /tmp/src2
-[2025-04-17 14:41:06] Added directory: /tmp/src1 -> /tmp/target1
-[2025-04-17 14:41:06] Monitoring started for /tmp/src1
-[2025-04-17 14:41:06] Added directory: /tmp/src2 -> /tmp/target2
-[2025-04-17 14:41:06] Monitoring started for /tmp/src2
-[2025-04-17 19:29:57] Added directory: /tmp/src1 -> /tmp/target1
-[2025-04-17 19:29:57] Monitoring started for /tmp/src1
-[2025-04-17 19:29:57] Added directory: /tmp/src2 -> /tmp/target2
-[2025-04-17 19:29:57] Monitoring started for /tmp/src2
-[2025-04-17 19:35:42] Added directory: /tmp/src1 -> /tmp/target1
-[2025-04-17 19:35:42] Monitoring started for /tmp/src1
-[2025-04-17 19:35:42] Added directory: /tmp/src2 -> /tmp/target2
-[2025-04-17 19:35:42] Monitoring started for /tmp/src2
-[2025-04-17 19:39:31] Added directory: /tmp/src1 -> /tmp/target1
-[2025-04-17 19:39:31] Monitoring started for /tmp/src1
-[2025-04-17 19:39:31] Added directory: /tmp/src2 -> /tmp/target2
-[2025-04-17 19:39:31] Monitoring started for /tmp/src2
-[2025-04-17 19:45:59] Added directory: /tmp/src1 -> /tmp/target1
-[2025-04-17 19:45:59] Monitoring started for /tmp/src1
-[2025-04-17 19:45:59] Added directory: /tmp/src2 -> /tmp/target2
-[2025-04-17 19:45:59] Monitoring started for /tmp/src2
-[2025-04-17 19:56:56] Added directory: /tmp/src1 -> /tmp/target1
-[2025-04-17 19:56:56] Monitoring started for /tmp/src1
-[2025-04-17 19:56:56] Added directory: /tmp/src2 -> /tmp/target2
-[2025-04-17 19:56:56] Monitoring started for /tmp/src2
-[2025-04-17 20:01:24] Added directory: /tmp/src1 -> /tmp/target1
-[2025-04-17 20:01:24] Monitoring started for /tmp/src1
-[2025-04-17 20:01:24] Added directory: /tmp/src2 -> /tmp/target2
-[2025-04-17 20:01:24] Monitoring started for /tmp/src2
-[2025-04-17 20:05:15] Added directory: /tmp/src1 -> /tmp/target1
-[2025-04-17 20:05:15] Monitoring started for /tmp/src1
-[2025-04-17 20:05:15] Added directory: /tmp/src2 -> /tmp/target2
-[2025-04-17 20:05:15] Monitoring started for /tmp/src2
-[2025-04-17 20:06:41] Added directory: /tmp/src1 -> /tmp/target1
-[2025-04-17 20:06:41] Monitoring started for /tmp/src1
-[2025-04-17 20:06:41] Added directory: /tmp/src2 -> /tmp/target2
-[2025-04-17 20:06:41] Monitoring started for /tmp/src2
-[2025-04-17 20:08:48] Added directory: /tmp/src1 -> /tmp/target1
-[2025-04-17 20:08:48] Monitoring started for /tmp/src1
-[2025-04-17 20:08:48] Added directory: /tmp/src2 -> /tmp/target2
-[2025-04-17 20:08:48] Monitoring started for /tmp/src2
-[2025-04-17 20:09:55] Added directory: /tmp/src1 -> /tmp/target1
-[2025-04-17 20:09:55] Monitoring started for /tmp/src1
-[2025-04-17 20:09:55] Added directory: /tmp/src2 -> /tmp/target2
-[2025-04-17 20:09:55] Monitoring started for /tmp/src2
-[2025-04-17 20:10:39] Added directory: /tmp/src1 -> /tmp/target1
-[2025-04-17 20:10:39] Monitoring started for /tmp/src1
-[2025-04-17 20:10:39] Added directory: /tmp/src2 -> /tmp/target2
-[2025-04-17 20:10:39] Monitoring started for /tmp/src2
+[2025-04-19 19:17:30] Added directory: /tmp/src1 -> /tmp/target1
+[2025-04-19 19:17:30] Monitoring started for /tmp/src1
+[2025-04-19 19:17:30] Added directory: /tmp/src2 -> /tmp/target2
+[2025-04-19 19:17:30] Monitoring started for /tmp/src2
+[2025-04-19 19:17:32] [2025-04-19 19:17:32] EXEC_REPORT /tmp/src1 -> /tmp/target1 (pid:128495 op:FULL result:ERROR) copied:2 errors:1
+[2025-04-19 19:17:32] [2025-04-19 19:17:32] EXEC_REPORT /tmp/src2 -> /tmp/target2 (pid:128496 op:FULL result:ERROR) copied:2 errors:1
+[2025-04-19 21:13:29] Added directory: /tmp/src1 -> /tmp/target1
+[2025-04-19 21:13:29] Monitoring started for /tmp/src1
+[2025-04-19 21:13:29] Added directory: /tmp/src2 -> /tmp/target2
+[2025-04-19 21:13:29] Monitoring started for /tmp/src2
+[2025-04-19 21:13:31] [2025-04-19 21:13:31] EXEC_REPORT /tmp/src1 -> /tmp/target1 (pid:130157 op:FULL result:ERROR) copied:2 errors:1
+[2025-04-19 21:13:31] [2025-04-19 21:13:31] EXEC_REPORT /tmp/src2 -> /tmp/target2 (pid:130158 op:FULL result:ERROR) copied:2 errors:1
+[2025-04-19 21:15:42] Added directory: /tmp/src1 -> /tmp/target1
+[2025-04-19 21:15:42] Monitoring started for /tmp/src1
+[2025-04-19 21:15:42] Added directory: /tmp/src2 -> /tmp/target2
+[2025-04-19 21:15:42] Monitoring started for /tmp/src2
+[2025-04-19 21:15:44] [2025-04-19 21:15:44] EXEC_REPORT /tmp/src1 -> /tmp/target1 (pid:130311 op:FULL result:ERROR) copied:2 errors:1
+[2025-04-19 21:15:44] [2025-04-19 21:15:44] EXEC_REPORT /tmp/src2 -> /tmp/target2 (pid:130312 op:FULL result:ERROR) copied:2 errors:1
+[2025-04-19 21:16:17] Detected change in /tmp/src1: hello.txt
+[2025-04-19 21:16:19] [2025-04-19 21:16:19] EXEC_REPORT /tmp/src1 -> /tmp/target1 (pid:130473 op:PARTIAL result:SUCCESS) copied:3 errors:0
+[2025-04-19 21:17:17] Syncing directory: /tmp/src2 -> /tmp/target2
+[2025-04-19 21:17:19] [2025-04-19 21:17:19] EXEC_REPORT /tmp/src2 -> /tmp/target2 (pid:130598 op:FULL result:ERROR) copied:2 errors:1
+[2025-04-19 21:17:31] Monitoring stopped for /tmp/src2
+[2025-04-19 21:17:38] Manager shutdown complete.
+[2025-04-19 21:29:36] Added directory: /tmp/src1 -> /tmp/target1
+[2025-04-19 21:29:36] Monitoring started for /tmp/src1
+[2025-04-19 21:29:36] Added directory: /tmp/src2 -> /tmp/target2
+[2025-04-19 21:29:36] Monitoring started for /tmp/src2
+[2025-04-19 21:29:38] [2025-04-19 21:29:38] EXEC_REPORT /tmp/src1 -> /tmp/target1 (pid:132409 op:FULL result:ERROR) copied:2 errors:1
+[2025-04-19 21:29:38] [2025-04-19 21:29:38] EXEC_REPORT /tmp/src2 -> /tmp/target2 (pid:132410 op:FULL result:ERROR) copied:2 errors:1

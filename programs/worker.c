@@ -162,7 +162,7 @@ void log_error(const char *filename, const char *msg) {
     strncat(report, err, REPORT_MAX - strlen(report) - 1);
 }
 
-int copy_file(const char *src, const char *dst, const char *filename) {
+int copy_file (const char *src, const char *dst, const char *filename) {
     char src_path[PATH_MAX], dst_path[PATH_MAX];
     snprintf(src_path, sizeof(src_path), "%s/%s", src, filename);
     snprintf(dst_path, sizeof(dst_path), "%s/%s", dst, filename);
