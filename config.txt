@@ -1,2 +1,6 @@
 /tmp/src1 /tmp/target1
 /tmp/src2 /tmp/target2
+/tmp/src3 /tmp/target3
+/tmp/src4 /tmp/target4
+/tmp/src5 /tmp/target5
+/tmp/src6 /tmp/target6
