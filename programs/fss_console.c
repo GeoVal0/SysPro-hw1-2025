@@ -14,7 +14,7 @@
 
 char *logfile = NULL;
 
-void log_to_console_file(const char *format, ...) {
+void log_to_console_file(const char *format, ...) {         // Βοηθητική συνάρτηση για εκτύπωση μηνυμάτων στο console log αρχείο
     FILE *fp = fopen(logfile, "a");
     if (!fp) return;
 
@@ -34,7 +34,7 @@ void log_to_console_file(const char *format, ...) {
 }
 
 int main(int argc, char *argv[]) {
-    if (argc != 3 || strcmp(argv[1], "-l") != 0) {
+    if (argc != 3 || strcmp(argv[1], "-l") != 0) {                      // κατάλληλα ορίσματα
         fprintf(stderr, "Usage: %s -l <console-logfile>\n", argv[0]);
         exit(1);
     }
@@ -42,9 +42,9 @@ int main(int argc, char *argv[]) {
     logfile = argv[2];
 
     int fd_in;
-    while ((fd_in = open(PIPE_IN, O_WRONLY | O_NONBLOCK)) == -1) {
+    while ((fd_in = open(PIPE_IN, O_WRONLY | O_NONBLOCK)) == -1) {              // nonblock για να μην μπλοκάρεται το άνοιγμα ενός άκρου όπως λέει και η εκφώνηση
         if (errno == ENXIO || errno == ENOENT) {
-            printf("Waiting for fss_manager to open '%s'...\n", PIPE_IN);
+            printf("Waiting for fss_manager to open '%s'...\n", PIPE_IN);       // επειδή πρέπει πρ΄ώτα να ανοίξει ο manager και μετά ο console
             sleep(1);
         } else {
             perror("open fss_in");
@@ -64,53 +64,39 @@ int main(int argc, char *argv[]) {
         printf("> ");
         fflush(stdout);
 
-        if (!fgets(line, sizeof(line), stdin))
+        if (!fgets(line, sizeof(line), stdin))          //Διάβασμα μιας εντολής και break αν αποτ΄υχει
             break;
 
-        line[strcspn(line, "\n")] = '\0'; // remove newline
+        line[strcspn(line, "\n")] = '\0';               // Αφαίρεση new line
 
         if (strlen(line) == 0)
             continue;
 
-        log_to_console_file("Command %s", line);
+        log_to_console_file("Command %s", line);        // Καταγραφή εντολ΄ών στο console log 
 
         write(fd_in, line, strlen(line));
         write(fd_in, "\n", 1);
 
-        // Read all available response(s)
-        // while (1) {
-        //     char response[2048];
-        //     ssize_t bytes = read(fd_out, response, sizeof(response) - 1);
-
-        //     if (bytes <= 0)
-        //         break;
-
-        //     response[bytes] = '\0';
-        //     printf("%s", response);
-        //     log_to_console_file("%s", response);
-        // }
-
         struct pollfd fds;
-fds.fd = fd_out;
-fds.events = POLLIN;
+        fds.fd = fd_out;
+        fds.events = POLLIN;
+        int p = poll(&fds, 1, 1000);                  //1000 milliseconds καθηστέρηση για παραλαβή επόμενης εντολής
 
-int ret = poll(&fds, 1, 1000);  // timeout: 1000 ms
+        if (p > 0 && (fds.revents & POLLIN)) {          // αφού όντως διαβάστηκαν εντολές 
+            char response[2048];                        // διαβάζεται και η απάντηση  
+            ssize_t bytes = read(fd_out, response, sizeof(response) - 1);
+            if (bytes > 0) {
+                response[bytes] = '\0';
+                printf("%s", response);
+                log_to_console_file("%s", response);    // και εκτυπώνεται στο console log
+            }
+        }
 
-if (ret > 0 && (fds.revents & POLLIN)) {
-    char response[2048];
-    ssize_t bytes = read(fd_out, response, sizeof(response) - 1);
-    if (bytes > 0) {
-        response[bytes] = '\0';
-        printf("%s", response);
-        log_to_console_file("%s", response);
-    }
-}
-
-        if (strncmp(line, "shutdown", 8) == 0)
+        if (strncmp(line, "shutdown", 8) == 0)              // case sensitive shutdown για τον τερματισμό του console και manager
             break;
     }
 
-    close(fd_in);
-    close(fd_out);
-    return 0;
+close(fd_in);           // Κλείσιμο των pipes
+close(fd_out);
+return 0;
 }

@@ -1,79 +1,75 @@
-while getopts "p:c:" opt; do
-    case $opt in
-        p) path=$OPTARG ;;
-        c) command=$OPTARG ;;
-        *) echo "Usage: $0 -p <path> -c <command>"; exit 1 ;;
-    esac
-done
-
-if [[ -z "$path" || -z "$command" ]]; then
+if [ "$#" -ne 4 ]; then
     echo "Usage: $0 -p <path> -c <command>"
     exit 1
 fi
 
-list_all() {
-    if [[ ! -f "$path" ]]; then
-        echo "Logfile not found: $path"
-        exit 1
-    fi
+while getopts ":p:c:" opt; do
+    case $opt in
+        p) path="$OPTARG" ;;
+        c) command="$OPTARG" ;;
+        \?) echo "Invalid option: -$OPTARG" >&2; exit 1 ;;
+        :) echo "Option -$OPTARG requires an argument." >&2; exit 1 ;;
+    esac
+done
 
-    grep "EXEC_REPORT" "$path" | while read -r line; do
-        src=$(echo "$line" | awk '{print $3}')
-        tgt=$(echo "$line" | awk '{print $5}')
-        last_sync=$(echo "$line" | cut -d']' -f1 | tr -d '[')
-        result=$(echo "$line" | awk -F'result:' '{print $2}' | awk '{print $1}' | tr -d ')')
+if [ ! -e "$path" ]; then
+    echo "Error: Path '$path' does not exist."
+    exit 1
+fi
 
-        echo "$src -> $tgt [Last Sync: $last_sync] [$result]"
-    done
-}
 
-list_monitored() {
-    if [[ ! -f "$path" ]]; then
-        echo "Logfile not found: $path"
-        exit 1
-    fi
 
-    grep "Monitoring started for" "$path" | while read -r line; do
-        src=$(echo "$line" | awk -F'Monitoring started for ' '{print $2}')
-        last_sync=$(echo "$line" | cut -d']' -f1 | tr -d '[')
-        tgt=$(grep "Added directory: $src" "$path" | awk '{print $6}')
-        echo "$src -> $tgt [Last Sync: $last_sync]"
-    done
-}
-
-list_stopped() {
-    if [[ ! -f "$path" ]]; then
-        echo "Logfile not found: $path"
-        exit 1
-    fi
-
-    grep "Monitoring stopped for" "$path" | while read -r line; do
-        src=$(echo "$line" | awk -F'Monitoring stopped for ' '{print $2}')
-        last_sync=$(echo "$line" | cut -d']' -f1 | tr -d '[')
-        tgt=$(grep "Added directory: $src" "$path" | awk '{print $6}')
-        echo "$src -> $tgt [Last Sync: $last_sync]"
-    done
-}
-
-purge() {
-    if [[ -f "$path" || -d "$path" ]]; then
-        echo "Deleting $path..."
-        rm -rf "$path"
-        echo "Purge complete."
-    else
-        echo "Nothing to delete: $path"
-    fi
-}
-
-# Choose and execute command
 case "$command" in
-    listAll) list_all ;;
-    listMonitored) list_monitored ;;
-    listStopped) list_stopped ;;
-    purge) purge ;;
+    listAll)
+        grep "EXEC_REPORT" "$path" | while read -r line; do
+            src=$(echo "$line" | awk '{print $4}')
+            tgt=$(echo "$line" | awk '{print $6}')
+            time=$(echo "$line" | awk '{print $1" "$2}' | tr -d '[]')
+            result=$(echo "$line" | grep -o "result:[A-Z]*" | cut -d':' -f2)
+
+            case $result in
+                SUCCESS) status="SUCCESS" ;;
+                ERROR) status="ERROR" ;;
+                PARTIAL) status="PARTIAL" ;;
+                *) status="UNKNOWN" ;;
+            esac
+
+            echo "$src -> $tgt [Last Sync: $time] [$status]"
+        done
+        ;;
+
+    listMonitored)
+        grep "Monitoring started for" "$path" | while read -r line; do
+            src=$(echo "$line" | awk '{print $6}')
+            time=$(echo "$line" | awk '{print $1" "$2}' | tr -d '[]')
+            echo "$src [Last Sync: $time]"
+        done
+        ;;
+
+    listStopped)
+        grep "Monitoring stopped for" "$path" | while read -r line; do
+            src=$(echo "$line" | awk '{print $6}')
+            time=$(echo "$line" | awk '{print $1" "$2}' | tr -d '[]')
+            echo "$src [Last Sync: $time]"
+        done
+        ;;
+
+    purge)
+        if [ -d "$path" ]; then
+            echo "Deleting $path..."
+            rm -rf "$path"
+            echo "Purge complete."
+        elif [ -f "$path" ]; then
+            echo "Deleting $path..."
+            rm -f "$path"
+            echo "Purge complete."
+        else
+            echo "Cannot purge: $path is neither a file nor a directory."
+        fi
+        ;;
+
     *)
         echo "Unknown command: $command"
-        echo "Available commands: listAll, listMonitored, listStopped, purge"
         exit 1
         ;;
 esac

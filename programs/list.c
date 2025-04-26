@@ -3,34 +3,25 @@
 
 #include "../include/list.h"
 
-
-// Ενα List είναι pointer σε αυτό το struct
 struct list {
-	ListNode dummy;				// χρησιμοποιούμε dummy κόμβο, ώστε ακόμα και η κενή λίστα να έχει έναν κόμβο.
-	ListNode last;				// δείκτης στον τελευταίο κόμβο, ή στον dummy (αν η λίστα είναι κενή)
-	int size;					// μέγεθος, ώστε η list_size να είναι Ο(1)
-	DestroyFunc destroy_value;	// Συνάρτηση που καταστρέφει ένα στοιχείο της λίστας.
+	ListNode dummy;
+	ListNode last;
+	int size;					
+	DestroyFunc destroy_value;		
 };
 
 struct list_node {
-	ListNode next;		// Δείκτης στον επόμενο
-	Pointer value;		// Η τιμή που αποθηκεύουμε στον κόμβο
+	ListNode next;
+	Pointer value;
 };
 
 
 List list_create(DestroyFunc destroy_value) {
-	// Πρώτα δημιουργούμε το stuct
 	List list = malloc(sizeof(*list));
 	list->size = 0;
 	list->destroy_value = destroy_value;
-
-	// Χρησιμοποιούμε dummy κόμβο, ώστε ακόμα και μια άδεια λίστα να έχει ένα κόμβο
-	// (απλοποιεί τους αλγορίθμους). Οπότε πρέπει να τον δημιουργήσουμε.
-	//
 	list->dummy = malloc(sizeof(*list->dummy));
-	list->dummy->next = NULL;		// άδεια λίστα, ο dummy δεν έχει επόμενο
-
-	// Σε μια κενή λίστα, τελευταίος κόμβος είναι επίσης ο dummy
+	list->dummy->next = NULL;
 	list->last = list->dummy;
 
 	return list;
@@ -41,44 +32,32 @@ int list_size(List list) {
 }
 
 void list_insert_next(List list, ListNode node, Pointer value) {
-	// Αν το node είναι NULL απλά εισάγουμε μετά τον dummy κόμβο!
-	// Αυτή ακριβώς είναι η αξία του dummy, δε χρειαζόμαστε ξεχωριστή υλοποίηση.
 	if (node == NULL)
 		node = list->dummy;
 
-	// Δημιουργία του νέου κόμβου
 	ListNode new = malloc(sizeof(*new));
 	new->value = value;
 
-	// Σύνδεση του new ανάμεσα στο node και το node->next
 	new->next = node->next;
 	node->next = new;
 
-	// Ενημέρωση των size & last
 	list->size++;
 	if (list->last == node)
 		list->last = new;
 }
 
 void list_remove_next(List list, ListNode node) {
-	// Αν το node είναι NULL απλά διαγράφουμε μετά τον dummy κόμβο!
-	// Αυτή ακριβώς είναι η αξία του dummy, δε χρειαζόμαστε ξεχωριστή υλοποίηση.
 	if (node == NULL)
 		node = list->dummy;
 
-	// Ο κόμβος προς διαγραφή είναι ο επόμενος του node, ο οποίος πρέπει να υπάρχει
 	ListNode removed = node->next;
-	assert(removed != NULL);		// LCOV_EXCL_LINE
-
+	assert(removed != NULL);
 	if (list->destroy_value != NULL)
 		list->destroy_value(removed->value);
-
-	// Σύνδεση του node με τον επόμενο του removed
-	node->next = removed->next;		// πριν το free!
+	node->next = removed->next;
 
 	free(removed);
 
-	// Ενημέρωση των size & last
 	list->size--;
 	if (list->last == removed)
 		list->last = node;
@@ -96,14 +75,10 @@ DestroyFunc list_set_destroy_value(List list, DestroyFunc destroy_value) {
 }
 
 void list_destroy(List list) {
-	// Διασχίζουμε όλη τη λίστα και κάνουμε free όλους τους κόμβους,
-	// συμπεριλαμβανομένου και του dummy!
-	//
 	ListNode node = list->dummy;
-	while (node != NULL) {				// while αντί για for, γιατί θέλουμε να διαβάσουμε
-		ListNode next = node->next;		// το node->next _πριν_ κάνουμε free!
+	while (node != NULL) {
+		ListNode next = node->next;
 
-		// Καλούμε τη destroy_value, αν υπάρχει (προσοχή, όχι στον dummy!)
 		if (node != list->dummy && list->destroy_value != NULL)
 			list->destroy_value(node->value);
 
@@ -111,44 +86,35 @@ void list_destroy(List list) {
 		node = next;
 	}
 
-	// Τέλος free το ίδιο το struct
 	free(list);
 }
 
 
-// Διάσχιση της λίστας /////////////////////////////////////////////
-
 ListNode list_first(List list) {
-	// Ο πρώτος κόμβος είναι ο επόμενος του dummy.
-	//
 	return list->dummy->next;
 }
 
 ListNode list_last(List list) {
-	// Προσοχή, αν η λίστα είναι κενή το last δείχνει στον dummy, εμείς όμως θέλουμε να επιστρέψουμε NULL, όχι τον dummy!
-	//
 	if (list->last == list->dummy)
-		return LIST_EOF;		// κενή λίστα
+		return LIST_EOF;
 	else
 		return list->last;
 }
 
 ListNode list_next(List list, ListNode node) {
-	assert(node != NULL);	// LCOV_EXCL_LINE (αγνοούμε το branch από τα coverage reports, είναι δύσκολο να τεστάρουμε το false γιατί θα κρασάρει το test)
+	assert(node != NULL);
 	return node->next;
 }
 
 Pointer list_node_value(List list, ListNode node) {
-	assert(node != NULL);	// LCOV_EXCL_LINE
+	assert(node != NULL);
 	return node->value;
 }
 
-ListNode list_find_node(List list, Pointer value, CompareFunc compare) {
-	// διάσχιση όλης της λίστας, καλούμε την compare μέχρι να επιστρέψει 0
-	//
+ListNode list_find_node(List list, Pointer value, CompareFunc compare) {//
 	for (ListNode node = list->dummy->next; node != NULL; node = node->next)
 		if (compare(value, node->value) == 0)
-			return node;		// βρέθηκε
+			return node;
 
-	return NULL;	// δεν υπάρχει
+	return NULL;
 }
